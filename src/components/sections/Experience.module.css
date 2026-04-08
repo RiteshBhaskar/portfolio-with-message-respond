@@ -1,0 +1,119 @@
+.header {
+  text-align: center;
+  margin-bottom: 5rem;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, var(--glass-border), var(--accent-blue), var(--glass-border), transparent);
+}
+
+.timelineItem {
+  position: relative;
+  margin-bottom: 4rem;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 50%;
+}
+
+.timelineItem:nth-child(even) {
+  justify-content: flex-start;
+  padding-right: 0;
+  padding-left: 50%;
+}
+
+.timelineIcon {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  background: var(--bg-deep);
+  border: 2px solid var(--accent-blue);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-blue);
+  z-index: 2;
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+}
+
+.timelineContent {
+  width: calc(100% - 50px);
+  padding: 2rem;
+  position: relative;
+}
+
+.timelineItem:nth-child(odd) .timelineContent {
+  margin-right: 50px;
+  text-align: right;
+}
+
+.timelineItem:nth-child(even) .timelineContent {
+  margin-left: 50px;
+  text-align: left;
+}
+
+.title {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.organization {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.certLink {
+  display: inline-block;
+  color: var(--accent-blue);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.certLink:hover {
+  border-color: var(--accent-blue);
+}
+
+@media (max-width: 768px) {
+  .timeline::before {
+    left: 30px;
+  }
+  
+  .timelineItem, .timelineItem:nth-child(even) {
+    justify-content: flex-start;
+    padding-left: 80px;
+    padding-right: 0;
+  }
+  
+  .timelineItem:nth-child(odd) .timelineContent,
+  .timelineItem:nth-child(even) .timelineContent {
+    margin: 0;
+    text-align: left;
+    width: 100%;
+  }
+  
+  .timelineIcon {
+    left: 30px;
+  }
+}
